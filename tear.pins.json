@@ -422,6 +422,12 @@
       "kind": "bug",
       "file": "tests/placement-lint.tear.ts",
       "token": "tpbt1_VFBCVAEBKF0RD4F5daIBAAAFAAAAAKv0NWQ"
+    },
+    {
+      "id": "empty-lint",
+      "kind": "bug",
+      "file": "tests/empty-lint.tear.ts",
+      "token": "tpbt1_VFBCVAEBF5wjsGWDy3sBAAAGAAAAAPND28U"
     }
   ]
 }
