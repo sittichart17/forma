@@ -116,6 +116,8 @@ pub fn eval_script_with_unit_typed(
     src: &str,
     unit: Option<sculta_core::Unit>,
 ) -> Result<Observation, LangError> {
+    // Ignore a single UTF-8 BOM at the start of either dialect.
+    let src = src.strip_prefix('\u{feff}').unwrap_or(src);
     #[cfg(not(target_arch = "wasm32"))]
     let t0 = Instant::now();
     let prev = scene.invariants_map();
