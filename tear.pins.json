@@ -416,6 +416,12 @@
       "kind": "bug",
       "file": "tests/eval-history.tear.ts",
       "token": "tpbt1_VFBCVAEBF5wjsGWDy3sBAAAEAAAAAINhBJ0"
+    },
+    {
+      "id": "placement-lint",
+      "kind": "bug",
+      "file": "tests/placement-lint.tear.ts",
+      "token": "tpbt1_VFBCVAEBKF0RD4F5daIBAAAFAAAAAKv0NWQ"
     }
   ]
 }

@@ -2352,7 +2352,15 @@ impl Scene {
         let total_parts = active_parts.len();
         let total_objs = total_parts + self.instances.len();
         for &(name, entry) in &active_parts {
-            lint_part(name, &entry.inv, || entry.sealed_cavities(), total_objs, opts, &mut findings);
+            lint_part(
+                name,
+                &entry.inv,
+                entry.mesh.placement_count,
+                || entry.sealed_cavities(),
+                total_objs,
+                opts,
+                &mut findings,
+            );
             if entry.inv.is_valid_solid() {
                 if entry.overlap_check() == OverlapCheck::Overlap {
                     findings.push(LintFinding {
@@ -2380,7 +2388,15 @@ impl Scene {
             if let Some(first) = list.first() {
                 let inv = MeshInvariants::compute(&first.mesh);
                 let cavities = || crate::boolean::count_sealed_cavities(&first.mesh);
-                lint_part(inst_name, &inv, cavities, total_objs, opts, &mut findings);
+                lint_part(
+                    inst_name,
+                    &inv,
+                    first.mesh.placement_count,
+                    cavities,
+                    total_objs,
+                    opts,
+                    &mut findings,
+                );
                 if inv.is_valid_solid() {
                     let overlap = if inv.components > 1 {
                         crate::boolean::check_overlapping_components(&first.mesh)
