@@ -3077,6 +3077,7 @@ impl<'a> Parser<'a> {
                         }
                         inst_bbs.push(ibb);
                     }
+                    combined.placement_count = inst_bbs.len();
                     mesh = combined;
                 }
             }
