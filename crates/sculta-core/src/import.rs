@@ -136,7 +136,14 @@ pub fn read_stl_bytes(bytes: &[u8]) -> Result<PolyMesh, String> {
     // Check binary STL exact length match
     if bytes.len() >= 84 {
         let n_tris = u32::from_le_bytes([bytes[80], bytes[81], bytes[82], bytes[83]]) as usize;
-        if n_tris > 0 && n_tris <= MAX_IMPORT_FACES && 84 + n_tris * 50 == bytes.len() {
+        // A header count can overflow a 32-bit byte length. Verify the exact
+        // binary layout before reporting the face limit or allocating a mesh.
+        if n_tris > 0 && 84 + (n_tris as u64) * 50 == bytes.len() as u64 {
+            if n_tris > MAX_IMPORT_FACES {
+                return Err(format!(
+                    "STL exceeds max face budget ({MAX_IMPORT_FACES}). Got {n_tris} triangles"
+                ));
+            }
             let mut mesh = PolyMesh::new();
             let mut weld: HashMap<(u64, u64, u64), usize> = HashMap::with_capacity(n_tris);
             for i in 0..n_tris {
