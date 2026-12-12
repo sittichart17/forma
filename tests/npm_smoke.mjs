@@ -301,6 +301,13 @@ section(flange, 0.0)
   const boxInput = { input: "p = box(1,1,1)\n", encoding: "utf-8" };
   const critique = execFileSync(process.execPath, [cli, "eval", "--critique", "--raw-box"], boxInput);
   assert.match(critique, /^lint\[INFO\|RAW_BOX\]: p: .+/m);
+  const scalarInput = { input: "w = 5\n", encoding: "utf8" };
+  const emptyLint = JSON.parse(execFileSync(process.execPath, [cli, "lint", "--json"], scalarInput));
+  assert.equal(emptyLint.clean, false);
+  assert.equal(emptyLint.findings[0].code, "EMPTY_SCENE");
+  assert.equal(emptyLint.critique, null);
+  const scalarEval = execFileSync(process.execPath, [cli, "eval", "--critique"], scalarInput);
+  assert.doesNotMatch(scalarEval, /EMPTY_SCENE|lint\[/);
   const cleanCritique = execFileSync(process.execPath, [cli, "eval", "--critique"], boxInput);
   assert.doesNotMatch(cleanCritique, /lint/i);
 
